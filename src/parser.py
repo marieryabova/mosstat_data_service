@@ -165,6 +165,7 @@ class Parser:
         """
         try:
             file_response = requests.get(full_url, headers=self.HEADERS, verify=False)
+            file_response.raise_for_status()
         except requests.exceptions.RequestException as e:
             raise ConnectionError(f"Ошибка скачивания файла {full_url}") from e
 
