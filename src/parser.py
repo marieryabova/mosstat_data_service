@@ -1,5 +1,5 @@
 import logging
-import os
+from pathlib import Path
 
 import requests
 import urllib3
@@ -24,7 +24,8 @@ class Parser:
     """
 
     BASE_URL = "https://77.rosstat.gov.ru"
-    SAVE_DIR = "data\\raw"
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent
+    SAVE_DIR = PROJECT_ROOT / "data" / "raw"
 
     HEADERS = {  # noqa: RUF012
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -169,8 +170,8 @@ class Parser:
         except requests.exceptions.RequestException as e:
             raise ConnectionError(f"Ошибка скачивания файла {full_url}") from e
 
-        os.makedirs(self.SAVE_DIR, exist_ok=True)
-        save_path = os.path.join(self.SAVE_DIR, f"{self.indicator.id}.xlsx")
+        self.SAVE_DIR.mkdir(parents=True, exist_ok=True)
+        save_path = self.SAVE_DIR / f"{self.indicator.id}.xlsx"
         try:
             with open(save_path, "wb") as f:
                 f.write(file_response.content)
