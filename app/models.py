@@ -1,4 +1,3 @@
-# app/models.py
 from sqlalchemy import (
     Column,
     Integer,

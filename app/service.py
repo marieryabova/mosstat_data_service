@@ -1,5 +1,3 @@
-"""Слой запросов к БД для интерфейса сервиса (пункт 4: «отдавать пользователю»)."""
-
 import pandas as pd
 from sqlalchemy import text
 
@@ -36,9 +34,7 @@ def _filters(*pairs: tuple[str, str, object]) -> tuple[str, dict]:
     return where, params
 
 
-# ------------------------------------------------------------
-# Медкадры (пример из задания)
-# ------------------------------------------------------------
+# Медкадры
 def get_medical_staff(year: int | None = None) -> pd.DataFrame:
     where, params = _filters(("year", "year", year))
     return _read(
@@ -71,9 +67,7 @@ def answer_medical_staff(year: int) -> str:
     )
 
 
-# ------------------------------------------------------------
 # Остальные наборы
-# ------------------------------------------------------------
 def get_ipc(year: int | None = None, ipc_type: str | None = None) -> pd.DataFrame:
     where, params = _filters(("year", "year", year), ("ipc_type", "ipc_type", ipc_type))
     return _read(
@@ -156,9 +150,7 @@ def get_dataset_counts() -> dict[str, int]:
     }
 
 
-# ------------------------------------------------------------
-# Просмотр произвольной таблицы (страница 3)
-# ------------------------------------------------------------
+# Просмотр произвольной таблицы
 def get_table(name: str, limit: int = 200) -> pd.DataFrame:
     if name not in TABLES:
         raise ValueError(f"Недопустимое имя таблицы: {name}")
